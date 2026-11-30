@@ -3,7 +3,8 @@
 법인 종합검진 영업 CRM. iPhone Safari에서 홈 화면에 추가해 앱처럼 사용합니다.
 
 ## 구조
-- `index.html` — 화면 전체 (UI 코드만, 데이터 없음)
+- `index.html` — 화면 전체 (UI 코드만, 데이터 없음). 하단 탭 = 오늘 · 업체 · 일정 · 워크 · 설정
+- Work Station 탭 — 위클리/먼슬리 보드, 출근·퇴근 루틴. 데이터는 `minsu-crm-data/workstation-data.json`
 - `manifest.json`, `icon-*.png` — 홈 화면 추가용 PWA 설정
 
 ## 데이터
