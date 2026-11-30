@@ -1467,7 +1467,7 @@ var WS_ST=[{k:'todo',l:'진행 전'},{k:'doing',l:'진행 중'},{k:'done',l:'완
 var WS_EMO=['📋','🏢','📞','🧾','📊','💳','🏛️','🎂','🎁','🛒','⚠️','✅','📝','🔥','🍽️','☕','🚗','💊','🎯','📅','🏗️','🔔','⏰','💡','🧩','📢'];
 var WS_WD=['일','월','화','수','목','금','토'];
 var WS={
-  doc:null, sha:'', repo:null, token:'', state:'idle', err:'', lastSync:'', pending:0,
+  doc:null, sha:'', repo:null, token:'', state:'idle', err:'', lastSync:'', pending:0, dirty:false,
   mode:'week', anchor:'', wk:{sat:false,sun:false}, mo:{sat:true,sun:true}, mobDay:0,
   rt:{'in':false,'out':false}, form:null, rform:null
 };
@@ -1557,8 +1557,9 @@ function wsTouch(){
   if(WS.doc) WS.doc.updatedAt=new Date().toISOString();
   wsSaveLocal();
   wsRender();
-  if(WS.token){ clearTimeout(wsTimer); wsTimer=setTimeout(wsPush,650); }
+  if(WS.token){ WS.dirty=true; wsSchedulePush(650); }
 }
+function wsSchedulePush(delay){ clearTimeout(wsTimer); wsTimer=setTimeout(wsPush, delay||650); }
 function wsMerge(base, mine){
   var map={};
   (base.items||[]).forEach(function(x){ map[x.id]=x; });
@@ -1580,14 +1581,14 @@ async function wsPush(){
   wsPushing=true; wsSetState('sync');
   try{
     var sha=await wsPut(WS.doc, WS.sha, 'Work Station · '+wsTD());
-    WS.sha=sha; WS.lastSync=new Date().toISOString(); WS.pending=0; wsSaveLocal(); wsSetState('ok');
+    WS.sha=sha; WS.lastSync=new Date().toISOString(); WS.pending=0; WS.dirty=false; wsSaveLocal(); wsSetState('ok');
   }catch(err){
     if(err.status===409){
       try{
         var g=await wsGet();
         WS.doc=wsMerge(wsNormalizeDoc(g.json), WS.doc); WS.sha=g.sha; wsSaveLocal();
         var sha2=await wsPut(WS.doc, WS.sha, 'Work Station · 병합 '+wsTD());
-        WS.sha=sha2; WS.lastSync=new Date().toISOString(); wsSetState('ok'); wsRender();
+        WS.sha=sha2; WS.lastSync=new Date().toISOString(); WS.dirty=false; wsSetState('ok'); wsRender();
       }catch(e2){ WS.err=e2.message; wsSetState('err'); }
     }else{
       WS.err=err.message; wsSetState('err');
@@ -1602,8 +1603,12 @@ async function wsPull(quiet){
   wsSetState('sync');
   try{
     var g=await wsGet();
-    WS.doc=wsNormalizeDoc(g.json); WS.sha=g.sha; WS.lastSync=new Date().toISOString();
+    var remote=wsNormalizeDoc(g.json);
+    var firstSync = !WS.sha && wsItems().length>0;
+    WS.doc = firstSync ? wsMerge(remote, WS.doc) : remote;
+    WS.sha=g.sha; WS.lastSync=new Date().toISOString();
     wsSaveLocal(); wsSetState('ok'); wsRender();
+    if(firstSync){ WS.dirty=true; wsSchedulePush(900); }
   }catch(err){
     if(err.status===404){
       try{
@@ -2003,6 +2008,10 @@ function wsBoot(){
   window.addEventListener('resize', function(){
     clearTimeout(wsResizeTimer);
     wsResizeTimer=setTimeout(function(){ if(S.tab==='work') wsRender(); },180);
+  });
+  window.addEventListener('online', function(){ if(WS.token && WS.dirty) wsSchedulePush(400); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='visible' && WS.token && WS.dirty && !wsPushing) wsSchedulePush(400);
   });
 }
 
