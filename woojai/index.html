@@ -656,12 +656,18 @@ function drawChart(){
   var span = t1-t0;
   var tickMs = chartRange==="24" ? 6*H : (span>36*H ? 24*H : (span>12*H ? 6*H : 2*H));
   var first = Math.ceil(t0/tickMs)*tickMs;
+  var lastLab = "";
   for(var tk=first; tk<=t1; tk+=tickMs){
     var x = X(tk);
     var dd = new Date(tk);
-    var lab = chartRange==="24" ? (pad2(dd.getHours())+":00") : ((dd.getMonth()+1)+"/"+dd.getDate());
+    var lab = chartRange==="24"
+      ? (pad2(dd.getHours())+":00")
+      : (span > 30*H ? ((dd.getMonth()+1)+"/"+dd.getDate()) : (pad2(dd.getHours())+":00"));
     s += '<line x1="'+x.toFixed(1)+'" y1="'+(y1)+'" x2="'+x.toFixed(1)+'" y2="'+(y1+4)+'" stroke="#2A3A50" stroke-width="1"/>';
-    s += '<text x="'+x.toFixed(1)+'" y="'+(y1+15)+'" fill="#5E6B7E" font-size="9" text-anchor="middle" font-family="system-ui,sans-serif">'+lab+'</text>';
+    if(lab!==lastLab){
+      s += '<text x="'+x.toFixed(1)+'" y="'+(y1+15)+'" fill="#5E6B7E" font-size="9" text-anchor="middle" font-family="system-ui,sans-serif">'+lab+'</text>';
+      lastLab = lab;
+    }
   }
   // 현재 시각 라인
   if(now>=t0 && now<=t1){
