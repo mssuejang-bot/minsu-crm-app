@@ -53,10 +53,40 @@ input{font:inherit;color:inherit}
 .divider{height:1px;background:var(--line);margin:11px 0}
 
 @media (min-width:768px){
-  .grid{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;gap:12px;padding:12px;overflow:hidden}
+  .grid{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;gap:10px;padding:10px 12px;overflow:hidden}
+  .col{gap:9px}
   .col.left{overflow-y:auto;padding-right:2px}
-  .col.right{display:grid;grid-template-rows:minmax(0,1.55fr) minmax(0,1fr);gap:12px;overflow:hidden}
-  .card{padding:14px}
+  .col.right{display:grid;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr);gap:10px;overflow:hidden}
+  .card{padding:11px 12px}
+  .row-head{margin-bottom:7px}
+  .tile{min-height:80px;padding:8px 10px}
+  .tile-big{font-size:17.5px}
+  .tile-sub{font-size:10.5px}
+  .tile-rule{font-size:10px}
+  .warn{font-size:10.8px;padding:6px 9px;margin-top:7px}
+  .rule{margin-top:5px;font-size:10px}
+  .rx-row{padding:4px 0}
+  .rx-name{font-size:12.5px}
+  .rx-spec{font-size:10.5px}
+  .rx-count b{font-size:15.5px}
+  .field{padding:4px 9px}
+  .time-row{margin-bottom:7px}
+  .temp-row{grid-template-columns:52px 1fr 52px;margin-bottom:7px}
+  .step{height:52px;font-size:22px;border-radius:13px}
+  .temp-val{height:52px;border-radius:13px}
+  .temp-val b{font-size:27px}
+  .presets{gap:4px;margin-bottom:7px}
+  .preset{height:28px;font-size:11.5px}
+  .primary{height:42px;font-size:14px;border-radius:12px}
+  .divider{margin:8px 0}
+  .med-fever{gap:7px}
+  .med-rx{gap:7px;margin-top:7px}
+  .med-btn{min-height:58px;padding:9px 10px}
+  .med-btn .mb-name{font-size:13.5px}
+  .med-btn .mb-sub{font-size:10.5px}
+  .med-btn.sm{min-height:46px;padding:7px 8px}
+  .med-btn.sm .mb-name{font-size:12px}
+  .med-btn.sm .mb-sub{font-size:9.5px}
 }
 
 /* ── timer ─────────────────────────────── */
@@ -82,18 +112,17 @@ input{font:inherit;color:inherit}
 .rule{margin-top:7px;font-size:10.5px;color:var(--dim);text-align:center}
 
 /* ── prescription ──────────────────────── */
-.rx-row{display:grid;grid-template-columns:1fr auto;gap:2px 9px;align-items:center;padding:7px 0;border-top:1px solid rgba(30,41,57,.85)}
+.rx-row{display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:1px;align-items:center;padding:6px 0;border-top:1px solid rgba(30,41,57,.85)}
 .rx-row:first-child{border-top:0}
-.rx-name{font-size:13px;font-weight:650;display:flex;align-items:center;gap:6px}
-.rx-spec{grid-column:1;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rx-count{grid-row:1 / span 2;grid-column:2;display:flex;align-items:baseline;gap:3px;justify-self:end}
-.rx-count b{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
+.rx-name{grid-area:1/1;font-size:13px;font-weight:650;display:flex;align-items:center;gap:6px}
+.rx-spec{grid-area:2/1;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rx-count{grid-area:1/2;justify-self:end;display:flex;align-items:baseline;gap:3px}
+.rx-count b{font-size:16px;font-weight:750;font-variant-numeric:tabular-nums}
 .rx-count small{font-size:10.5px;color:var(--muted)}
-.rx-bar{grid-column:1;height:3px;border-radius:99px;background:#1B2536;overflow:hidden;margin-top:2px}
+.rx-bar{grid-area:3/1/4/3;height:2.5px;border-radius:99px;background:#1B2536;overflow:hidden;margin-top:2px}
 .rx-bar i{display:block;height:100%;border-radius:99px}
-.rx-adj{display:none}
-@media (min-width:768px){ .rx-adj{display:flex;gap:5px;grid-column:2;grid-row:2;justify-self:end} }
-.rx-adj button{width:26px;height:22px;border-radius:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font-size:13px;line-height:1;display:grid;place-items:center}
+.rx-adj{grid-area:2/2;justify-self:end;display:flex;gap:4px}
+.rx-adj button{width:25px;height:21px;border-radius:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font-size:12px;line-height:1;display:grid;place-items:center}
 .rx-adj button:active{background:#1D2839}
 
 /* ── entry panel ───────────────────────── */
@@ -609,7 +638,7 @@ function drawChart(){
   [{v:37.5,c:"#F59E0B",lab:"미열 37.5"},{v:38.0,c:"#F87171",lab:"발열 38.0"}].forEach(function(r){
     var y = Y(r.v);
     s += '<line x1="'+x0+'" y1="'+y.toFixed(1)+'" x2="'+x1+'" y2="'+y.toFixed(1)+'" stroke="'+r.c+'" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.7"/>';
-    s += '<text x="'+(x1-2)+'" y="'+(y-4).toFixed(1)+'" fill="'+r.c+'" font-size="9" text-anchor="end" opacity="0.9" font-family="system-ui,sans-serif">'+r.lab+'</text>';
+    s += '<text x="'+(x0+4)+'" y="'+(y-4).toFixed(1)+'" fill="'+r.c+'" font-size="9" text-anchor="start" opacity="0.85" font-family="system-ui,sans-serif">'+r.lab+'</text>';
   });
 
   // x 눈금
@@ -633,7 +662,7 @@ function drawChart(){
   marks.forEach(function(m){
     var md = MEDS[m.type];
     var x = X(m.ts);
-    s += '<line x1="'+x.toFixed(1)+'" y1="'+y0+'" x2="'+x.toFixed(1)+'" y2="'+y1+'" stroke="'+md.color+'" stroke-width="1" opacity="0.28"/>';
+    s += '<line x1="'+x.toFixed(1)+'" y1="'+y0+'" x2="'+x.toFixed(1)+'" y2="'+y1+'" stroke="'+md.color+'" stroke-width="1" opacity="0.22"/>';
     s += '<circle cx="'+x.toFixed(1)+'" cy="'+(y0+3)+'" r="3" fill="'+md.color+'" opacity="0.95"/>';
   });
 
@@ -652,9 +681,10 @@ function drawChart(){
     // 최근 값 라벨
     var lt = temps[temps.length-1];
     var lx = X(lt.ts), ly = Y(lt.v);
-    var anchor = lx > x1-46 ? "end" : "start";
+    var anchor = lx > x1-56 ? "end" : "start";
     var dx = anchor==="end" ? -7 : 7;
-    s += '<text x="'+(lx+dx).toFixed(1)+'" y="'+(ly-8).toFixed(1)+'" fill="#E6EDF7" font-size="11" font-weight="700" text-anchor="'+anchor+'" font-family="system-ui,sans-serif">'+lt.v.toFixed(1)+'℃</text>';
+    s += '<rect x="'+(anchor==="end"?lx-52:lx+1).toFixed(1)+'" y="'+(ly-20).toFixed(1)+'" width="50" height="14" rx="4" fill="#111722" opacity="0.82"/>';
+    s += '<text x="'+(lx+dx).toFixed(1)+'" y="'+(ly-9).toFixed(1)+'" fill="#E6EDF7" font-size="11" font-weight="700" text-anchor="'+anchor+'" font-family="system-ui,sans-serif">'+lt.v.toFixed(1)+'℃</text>';
   } else {
     s += '<text x="'+(W/2)+'" y="'+(Ht/2-8)+'" fill="#7C8AA0" font-size="12.5" text-anchor="middle" font-family="system-ui,sans-serif">체온을 기록하면 여기에 그래프가 그려집니다</text>';
     s += '<text x="'+(W/2)+'" y="'+(Ht/2+12)+'" fill="#4E5A6C" font-size="10.5" text-anchor="middle" font-family="system-ui,sans-serif">위 원터치 기록에서 체온을 저장해 보세요</text>';
