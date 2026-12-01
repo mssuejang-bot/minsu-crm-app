@@ -558,7 +558,7 @@ function renderTimeline(){
     } else {
       var md = MEDS[r.type];
       dot = md.color;
-      label = md.name;
+      label = md.label;
       tag = r.type==="tramol" ? '<span class="tl-tag tag-red">아세트아미노펜</span>' : '<span class="tl-tag" style="color:#8A97AB;background:rgba(138,151,171,.10)">'+esc(md.sub)+'</span>';
     }
     html += '<button class="tl-row" data-kind="'+r.kind+'" data-id="'+esc(r.id)+'">'
