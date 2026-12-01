@@ -152,7 +152,7 @@ input{font:inherit;color:inherit}
 .tl-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
 @media (max-width:767px){ .tl-list{max-height:none;overflow:visible} }
 .tl-day{font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:.04em;margin:8px 0 3px;position:sticky;top:0;background:var(--panel);padding:2px 0}
-.tl-row{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:9px;border-bottom:1px solid rgba(30,41,57,.6)}
+.tl-row{display:flex;align-items:center;gap:8px;width:100%;padding:7px 6px;border-radius:9px;border-bottom:1px solid rgba(30,41,57,.6);text-align:left}
 .tl-row:active{background:var(--panel2)}
 .tl-time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;width:40px;flex:0 0 auto}
 .tl-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
@@ -561,11 +561,11 @@ function renderTimeline(){
       label = md.name;
       tag = r.type==="tramol" ? '<span class="tl-tag tag-red">아세트아미노펜</span>' : '<span class="tl-tag" style="color:#8A97AB;background:rgba(138,151,171,.10)">'+esc(md.sub)+'</span>';
     }
-    html += '<div class="tl-row" data-kind="'+r.kind+'" data-id="'+esc(r.id)+'">'
+    html += '<button class="tl-row" data-kind="'+r.kind+'" data-id="'+esc(r.id)+'">'
       + '<span class="tl-time">'+hhmm(r.ts)+'</span>'
       + '<span class="tl-dot" style="background:'+dot+'"></span>'
       + '<span class="tl-label">'+esc(label)+'</span>'+ tag
-      + '</div>';
+      + '</button>';
   });
   list.innerHTML = html;
 }
