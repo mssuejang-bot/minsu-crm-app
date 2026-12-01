@@ -54,39 +54,10 @@ input{font:inherit;color:inherit}
 
 @media (min-width:768px){
   .grid{display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;gap:10px;padding:10px 12px;overflow:hidden}
-  .col{gap:9px}
+  .col{gap:9px;min-height:0}
   .col.left{overflow-y:auto;padding-right:2px}
   .col.right{display:grid;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr);gap:10px;overflow:hidden}
   .card{padding:11px 12px}
-  .row-head{margin-bottom:7px}
-  .tile{min-height:80px;padding:8px 10px}
-  .tile-big{font-size:17.5px}
-  .tile-sub{font-size:10.5px}
-  .tile-rule{font-size:10px}
-  .warn{font-size:10.8px;padding:6px 9px;margin-top:7px}
-  .rule{margin-top:5px;font-size:10px}
-  .rx-row{padding:4px 0}
-  .rx-name{font-size:12.5px}
-  .rx-spec{font-size:10.5px}
-  .rx-count b{font-size:15.5px}
-  .field{padding:4px 9px}
-  .time-row{margin-bottom:7px}
-  .temp-row{grid-template-columns:52px 1fr 52px;margin-bottom:7px}
-  .step{height:52px;font-size:22px;border-radius:13px}
-  .temp-val{height:52px;border-radius:13px}
-  .temp-val b{font-size:27px}
-  .presets{gap:4px;margin-bottom:7px}
-  .preset{height:28px;font-size:11.5px}
-  .primary{height:42px;font-size:14px;border-radius:12px}
-  .divider{margin:8px 0}
-  .med-fever{gap:7px}
-  .med-rx{gap:7px;margin-top:7px}
-  .med-btn{min-height:58px;padding:9px 10px}
-  .med-btn .mb-name{font-size:13.5px}
-  .med-btn .mb-sub{font-size:10.5px}
-  .med-btn.sm{min-height:46px;padding:7px 8px}
-  .med-btn.sm .mb-name{font-size:12px}
-  .med-btn.sm .mb-sub{font-size:9.5px}
 }
 
 /* ── timer ─────────────────────────────── */
@@ -219,6 +190,41 @@ input{font:inherit;color:inherit}
 .menu-item small{display:block;font-size:11px;color:var(--dim);margin-top:2px;font-weight:400}
 .menu-item .chev{color:var(--dim);font-size:13px}
 .note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+
+/* ── 태블릿/아이패드 컴팩트(소스 순서상 마지막) ── */
+@media (min-width:768px){
+  .row-head{margin-bottom:7px}
+  .last-dose{font-size:11.5px}
+  .tile{min-height:78px;padding:8px 10px}
+  .tile-big{font-size:17.5px}
+  .tile-sub{font-size:10.5px}
+  .tile-rule{font-size:10px}
+  .warn{font-size:10.8px;padding:6px 9px;margin-top:7px;line-height:1.3}
+  .rule{margin-top:5px;font-size:10px}
+  .rx-row{padding:4px 0}
+  .rx-name{font-size:12.5px}
+  .rx-spec{font-size:10.5px}
+  .rx-count b{font-size:15.5px}
+  .field{padding:4px 9px}
+  .time-row{margin-bottom:7px}
+  .temp-row{grid-template-columns:50px 1fr 50px;margin-bottom:7px}
+  .step{height:50px;font-size:21px;border-radius:13px}
+  .temp-val{height:50px;border-radius:13px}
+  .temp-val b{font-size:26px}
+  .presets{gap:4px;margin-bottom:7px}
+  .preset{height:27px;font-size:11.5px}
+  .primary{height:40px;font-size:13.5px;border-radius:12px}
+  .divider{margin:8px 0}
+  .med-fever{gap:7px}
+  .med-rx{gap:7px;margin-top:7px}
+  .med-btn{min-height:56px;padding:8px 10px}
+  .med-btn .mb-name{font-size:13.5px}
+  .med-btn .mb-sub{font-size:10.5px}
+  .med-btn.sm{min-height:44px;padding:7px 8px}
+  .med-btn.sm .mb-name{font-size:11.5px}
+  .med-btn.sm .mb-sub{font-size:9.5px}
+  .tl-row{padding:5px 6px}
+}
 </style>
 </head>
 <body>
